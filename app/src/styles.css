@@ -58,3 +58,15 @@ body { margin: 0; font-family: var(--font-sans); color: var(--color-kabut); min-
 @keyframes muncul { from { opacity: 0; transform: translateY(10px) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) { .glass { backdrop-filter: none; background: #0b4041; } }
+@media (max-width: 640px) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(8 53 53 / .94);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 10px 24px -18px rgb(0 20 20 / .7);
+  }
+  .glass::before { display: none; }
+  .lensa { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .awan { filter: none !important; animation: none; }
+  .ombak { animation: none; }
+}

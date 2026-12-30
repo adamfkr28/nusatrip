@@ -11,6 +11,7 @@ export default function App() {
   useEffect(() => {
     const h = () => setHash(location.hash);
     const kilau = (e) => {
+      if (e.pointerType === "touch") return;
       const el = e.target.closest?.(".glass");
       if (!el) return;
       const r = el.getBoundingClientRect();
