@@ -1,7 +1,8 @@
 FROM node:22-slim AS web
 WORKDIR /app
 COPY app/ .
-RUN npm install && npm run build
+COPY data/packages.json /data/packages.json
+RUN npm ci && npm run build
 
 FROM python:3.11-slim
 WORKDIR /srv

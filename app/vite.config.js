@@ -4,6 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: "/nusatrip/",
+  base: "/",
   server: { proxy: { "/api": "http://localhost:8000" } },
 });

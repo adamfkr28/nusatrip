@@ -22,11 +22,11 @@
   - Text-to-speech readouts
   - Admin dashboard (`/#admin`) with CSV export
 
-## Deploy to Render (demo)
+## Deploy the full application
 
-Use **New → Blueprint** in Render and connect this repository; Render reads `render.yaml` to build the Docker service. The free setup uses temporary storage, so SQLite bookings may be lost when the service restarts. Do not use it for real bookings without persistent storage or a managed database.
+Deploy the full frontend and FastAPI backend together on Render using [this Blueprint](https://render.com/deploy?repo=https://github.com/adamfkr28/nusatrip). Render reads `render.yaml` and builds the Docker service; the same public URL serves the web UI and `/api` endpoints. The LLM works in fallback mode without an API key; set `GROQ_API_KEY` and `LLM_MODEL` in Render to enable the hosted LLM.
 
-The UI is also published through GitHub Pages: **https://adamfkr28.github.io/nusatrip/**
+The free service uses temporary storage, so SQLite bookings can be lost when the service restarts. Use persistent storage or a managed database before accepting real bookings.
 
 ---
 
