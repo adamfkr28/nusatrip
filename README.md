@@ -22,6 +22,10 @@
   - Text-to-speech readouts
   - Admin dashboard (`/#admin`) with CSV export
 
+## Deploy to Render (demo)
+
+Use **New → Blueprint** in Render and connect this repository; Render reads `render.yaml` to build the Docker service. The free setup uses temporary storage, so SQLite bookings may be lost when the service restarts. Do not use it for real bookings without persistent storage or a managed database.
+
 ---
 
 ## 🚀 Quick Start

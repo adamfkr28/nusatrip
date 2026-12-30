@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: nusatrip
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/config
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: WHISPER_MODEL
+        value: tiny
