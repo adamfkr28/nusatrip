@@ -26,6 +26,8 @@
 
 Use **New → Blueprint** in Render and connect this repository; Render reads `render.yaml` to build the Docker service. The free setup uses temporary storage, so SQLite bookings may be lost when the service restarts. Do not use it for real bookings without persistent storage or a managed database.
 
+The UI is also published through GitHub Pages: **https://adamfkr28.github.io/nusatrip/**
+
 ---
 
 ## 🚀 Quick Start

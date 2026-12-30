@@ -1,3 +1,31 @@
+import demoPackages from "../../data/packages.json";
+
+function demoDates() {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() + 3);
+  while (start.getDay() !== 5) start.setDate(start.getDate() + 1);
+  return Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(start);
+    d.setDate(d.getDate() + i * 7);
+    return d.toISOString().slice(0, 10);
+  });
+}
+
+function demoResponse(path) {
+  if (path === "/config") return { llm: false, whatsapp: false };
+  if (path === "/paket") return demoPackages;
+  const detail = /^\/paket\/(\d+)$/.exec(path);
+  if (detail) {
+    const paket = demoPackages.find((p) => p.id === Number(detail[1]));
+    if (!paket) return null;
+    return { ...paket, jadwal: demoDates().map((tanggal) => ({ tanggal, sisa: paket.kuota })) };
+  }
+  if (path === "/chat") return { reply: "Ini mode demo. Paket dan jadwal sudah bisa dijelajahi; pemesanan belum tersimpan ke server.", links: [], paket_ids: [] };
+  if (path === "/booking") return { kode: "NT-DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase(), total: 0, wa_url: null };
+  return null;
+}
+
 export async function api(path, { body, headers, ...opt } = {}) {
   const form = body instanceof FormData;
   let res;
@@ -8,9 +36,13 @@ export async function api(path, { body, headers, ...opt } = {}) {
       body: body && !form ? JSON.stringify(body) : body,
     });
   } catch {
+    const demo = demoResponse(path);
+    if (demo !== null) return demo;
     throw new Error("Server tidak terjangkau. Periksa koneksi lalu coba lagi.");
   }
   if (!res.ok) {
+    const demo = demoResponse(path);
+    if (demo !== null) return demo;
     const d = (await res.json().catch(() => ({}))).detail;
     throw new Error(typeof d === "string" ? d : "Periksa kembali isian yang ditandai.");
   }
