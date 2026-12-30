@@ -1,3 +1,12 @@
+---
+title: NusaTrip
+emoji: 🌏
+colorFrom: green
+colorTo: yellow
+sdk: docker
+app_port: 7860
+---
+
 # 🧭 NusaTrip — Open Trip Platform with NARA AI
 
 > An open-trip booking and travel assistant platform powered by **NARA AI**, combining LLM tool calling, face & voice perception, news scraping, and a full-stack React + FastAPI architecture.
@@ -22,9 +31,20 @@
   - Text-to-speech readouts
   - Admin dashboard (`/#admin`) with CSV export
 
-## GitHub Pages demo
+## Gratis: demo GitHub Pages + backend penuh
 
-The UI demo is published at **https://adamfkr28.github.io/nusatrip/**. GitHub Pages only hosts static files, so login, trip browsing, and booking confirmation are simulated in the browser; bookings are not saved and server-backed AI/admin features are unavailable. To use the complete backend, deploy the Docker service with `render.yaml`.
+GitHub Pages demo: **https://adamfkr28.github.io/nusatrip/**. GitHub Pages hanya hosting file statis; demo ini tidak menyimpan booking.
+
+Untuk menjalankan seluruh aplikasi gratis dengan FastAPI, database SQLite, dan UI di satu URL:
+
+1. Buat **Public Docker Space** bernama `nusatrip` di [huggingface.co/new-space](https://huggingface.co/new-space).
+2. Di repository GitHub ini, tambahkan repository variable `HF_SPACE` dengan nilai `username/nusatrip` (username akun Hugging Face kamu).
+3. Buat Hugging Face access token dengan izin **write**, lalu simpan sebagai GitHub Actions secret bernama `HF_TOKEN` di **Settings → Secrets and variables → Actions**. Jangan kirim token lewat chat.
+4. Jalankan workflow **Deploy full app to Hugging Face Space** dari tab Actions. Push selanjutnya ke `main` akan deploy otomatis.
+
+URL Space akan berbentuk `https://username-nusatrip.hf.space`. NARA memakai fallback tanpa API key; tambahkan `GROQ_API_KEY` dan `LLM_MODEL` sebagai Space secrets bila ingin memakai LLM hosted. Free Space bisa sleep saat idle dan SQLite lokal dapat hilang saat container dibangun ulang; gunakan database eksternal jika perlu booking yang persisten.
+
+Backend lokal: `python run.py` (http://localhost:8000). Container Hugging Face memakai port 7860.
 
 ---
 
