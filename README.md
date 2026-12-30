@@ -1,12 +1,3 @@
----
-title: NusaTrip
-emoji: 🌏
-colorFrom: green
-colorTo: yellow
-sdk: docker
-app_port: 7860
----
-
 # 🧭 NusaTrip — Open Trip Platform with NARA AI
 
 > An open-trip booking and travel assistant platform powered by **NARA AI**, combining LLM tool calling, face & voice perception, news scraping, and a full-stack React + FastAPI architecture.
@@ -35,16 +26,16 @@ app_port: 7860
 
 GitHub Pages demo: **https://adamfkr28.github.io/nusatrip/**. GitHub Pages hanya hosting file statis; demo ini tidak menyimpan booking.
 
-Untuk menjalankan seluruh aplikasi gratis dengan FastAPI, database SQLite, dan UI di satu URL:
+Untuk menjalankan seluruh aplikasi dengan FastAPI dan UI di satu URL menggunakan free sandbox:
 
-1. Buat **Public Docker Space** bernama `nusatrip` di [huggingface.co/new-space](https://huggingface.co/new-space).
-2. Di repository GitHub ini, tambahkan repository variable `HF_SPACE` dengan nilai `username/nusatrip` (username akun Hugging Face kamu).
-3. Buat Hugging Face access token dengan izin **write**, lalu simpan sebagai GitHub Actions secret bernama `HF_TOKEN` di **Settings → Secrets and variables → Actions**. Jangan kirim token lewat chat.
-4. Jalankan workflow **Deploy full app to Hugging Face Space** dari tab Actions. Push selanjutnya ke `main` akan deploy otomatis.
+1. Buat akun di [Northflank](https://northflank.com/) dan pilih **Free Sandbox** (hindari layanan/add-on berbayar).
+2. Buat project/service dari repository GitHub `adamfkr28/nusatrip`, pilih build method **Dockerfile** di root.
+3. Atur port aplikasi ke `7860` dan health-check path ke `/api/config`.
+4. Deploy. Aktifkan auto-deploy dari branch `main` agar push GitHub berikutnya memperbarui aplikasi.
 
-URL Space akan berbentuk `https://username-nusatrip.hf.space`. NARA memakai fallback tanpa API key; tambahkan `GROQ_API_KEY` dan `LLM_MODEL` sebagai Space secrets bila ingin memakai LLM hosted. Free Space bisa sleep saat idle dan SQLite lokal dapat hilang saat container dibangun ulang; gunakan database eksternal jika perlu booking yang persisten.
+Northflank akan memberikan URL publik setelah service berhasil aktif. NARA memakai fallback tanpa API key; atur `GROQ_API_KEY` dan `LLM_MODEL` sebagai environment variables bila ingin memakai LLM hosted. SQLite menyimpan booking pada container aktif, tetapi datanya bisa hilang saat container dibangun ulang; gunakan database eksternal jika perlu booking persisten.
 
-Backend lokal: `python run.py` (http://localhost:8000). Container Hugging Face memakai port 7860.
+Backend lokal: `python run.py` (http://localhost:8000). Container production memakai port 7860.
 
 ---
 
