@@ -12,8 +12,9 @@ function demoDates() {
   });
 }
 
-function demoResponse(path) {
+function demoResponse(path, body) {
   if (path === "/config") return { llm: false, whatsapp: false };
+  if (path === "/login") return { nama: body instanceof FormData ? body.get("nama") || "Teman" : "Teman", wajah: "dilewati" };
   if (path === "/paket") return demoPackages;
   const detail = /^\/paket\/(\d+)$/.exec(path);
   if (detail) {
@@ -22,7 +23,15 @@ function demoResponse(path) {
     return { ...paket, jadwal: demoDates().map((tanggal) => ({ tanggal, sisa: paket.kuota })) };
   }
   if (path === "/chat") return { reply: "Ini mode demo. Paket dan jadwal sudah bisa dijelajahi; pemesanan belum tersimpan ke server.", links: [], paket_ids: [] };
-  if (path === "/booking") return { kode: "NT-DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase(), total: 0, wa_url: null };
+  if (path === "/booking") {
+    const paket = demoPackages.find((p) => p.id === Number(body?.package_id));
+    return {
+      kode: "NT-DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+      total: (paket?.harga ?? 0) * Number(body?.jumlah_tiket ?? 1),
+      wa_url: null,
+      demo: true,
+    };
+  }
   return null;
 }
 
@@ -36,12 +45,12 @@ export async function api(path, { body, headers, ...opt } = {}) {
       body: body && !form ? JSON.stringify(body) : body,
     });
   } catch {
-    const demo = demoResponse(path);
+    const demo = demoResponse(path, body);
     if (demo !== null) return demo;
     throw new Error("Server tidak terjangkau. Periksa koneksi lalu coba lagi.");
   }
   if (!res.ok) {
-    const demo = demoResponse(path);
+    const demo = demoResponse(path, body);
     if (demo !== null) return demo;
     const d = (await res.json().catch(() => ({}))).detail;
     throw new Error(typeof d === "string" ? d : "Periksa kembali isian yang ditandai.");

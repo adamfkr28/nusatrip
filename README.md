@@ -1,12 +1,3 @@
----
-title: NusaTrip
-emoji: 🌏
-colorFrom: green
-colorTo: yellow
-sdk: docker
-app_port: 7860
----
-
 # 🧭 NusaTrip — Open Trip Platform with NARA AI
 
 > An open-trip booking and travel assistant platform powered by **NARA AI**, combining LLM tool calling, face & voice perception, news scraping, and a full-stack React + FastAPI architecture.
@@ -31,11 +22,9 @@ app_port: 7860
   - Text-to-speech readouts
   - Admin dashboard (`/#admin`) with CSV export
 
-## Free public demo
+## GitHub Pages demo
 
-This repository is configured for a public Hugging Face Docker Space. Create a free Space at [huggingface.co/new-space](https://huggingface.co/new-space), choose **Docker** and **Public**, then sync/push this repository to it. The Space serves the frontend and FastAPI backend together at one URL. NARA uses its built-in fallback unless you add `GROQ_API_KEY` and `LLM_MODEL` as Space secrets.
-
-Free Spaces may sleep when idle, and local SQLite bookings are temporary. Use persistent storage or a managed database before accepting real bookings.
+The UI demo is published at **https://adamfkr28.github.io/nusatrip/**. GitHub Pages only hosts static files, so login, trip browsing, and booking confirmation are simulated in the browser; bookings are not saved and server-backed AI/admin features are unavailable. To use the complete backend, deploy the Docker service with `render.yaml`.
 
 ---
 

@@ -42,10 +42,10 @@ export default function Detail({ paket, nama, onClose }) {
 
       {hasil ? (
         <div className="mt-6 rounded-3xl border border-buih/40 bg-teal/30 p-5" role="status">
-          <p className="font-bold">Pesanan {hasil.kode} tersimpan. Total {rupiah(hasil.total)}.</p>
+          <p className="font-bold">Pesanan {hasil.kode} {hasil.demo ? "disimulasikan" : "tersimpan"}. Total {rupiah(hasil.total)}.</p>
           {hasil.wa_url
             ? <a className="btn btn-utama mt-3 inline-block" href={hasil.wa_url} target="_blank" rel="noreferrer">Buka WhatsApp</a>
-            : <p className="mt-2 text-sm">Nomor WhatsApp admin belum diatur (WA_NUMBER di .env). Simpan kode pesananmu.</p>}
+            : <p className="mt-2 text-sm">{hasil.demo ? "Mode demo GitHub Pages: pesanan tidak disimpan dan WhatsApp tidak dikirim." : "Nomor WhatsApp admin belum diatur (WA_NUMBER di .env). Simpan kode pesananmu."}</p>}
         </div>
       ) : (
         <form onSubmit={pesan} className="mt-6 grid gap-3 border-t border-white/15 pt-5 sm:grid-cols-2">
@@ -62,11 +62,11 @@ export default function Detail({ paket, nama, onClose }) {
               {detail?.jadwal.map((j) => <option key={j.tanggal} value={j.tanggal} disabled={!j.sisa}>{tanggal(j.tanggal)} (sisa {j.sisa})</option>)}
             </select></label>
           <label className="text-sm">Jumlah tiket<input type="number" className="isian mt-1" required min={1} max={Math.max(1, Math.min(10, sisa))} value={form.jumlah_tiket} onChange={set("jumlah_tiket")} /></label>
-          <p className="text-xs text-kabut/70 sm:col-span-2">Data ini disimpan untuk memproses pesananmu dan diteruskan lewat WhatsApp.</p>
+          <p className="text-xs text-kabut/70 sm:col-span-2">Isi data pemesan untuk melihat simulasi total dan konfirmasi tiket.</p>
           {error && <p role="alert" className="rounded-xl bg-red-950/70 p-3 text-sm sm:col-span-2">{error}</p>}
           <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
             <span className="text-xl font-extrabold">{rupiah(paket.harga * Math.max(1, Number(form.jumlah_tiket) || 1))}</span>
-            <button className="btn btn-utama" disabled={sibuk || !detail || !sisa}>{sibuk ? "Menyimpan…" : "Pesan lewat WhatsApp"}</button>
+            <button className="btn btn-utama" disabled={sibuk || !detail || !sisa}>{sibuk ? "Memproses…" : "Pesan tiket"}</button>
           </div>
         </form>
       )}
